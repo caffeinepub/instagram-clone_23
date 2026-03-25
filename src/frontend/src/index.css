@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    --background: 0.085 0.005 258;
+    --foreground: 0.95 0.005 258;
+    --card: 0.14 0.008 258;
+    --card-foreground: 0.95 0.005 258;
+    --popover: 0.16 0.01 258;
+    --popover-foreground: 0.95 0.005 258;
+    --primary: 0.95 0.005 258;
+    --primary-foreground: 0.1 0.005 258;
+    --secondary: 0.18 0.01 258;
+    --secondary-foreground: 0.95 0.005 258;
+    --muted: 0.18 0.01 258;
+    --muted-foreground: 0.58 0.008 258;
+    --accent: 0.22 0.012 258;
+    --accent-foreground: 0.95 0.005 258;
+    --destructive: 0.6 0.22 15;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.19 0.01 258;
+    --input: 0.19 0.012 258;
+    --ring: 0.6 0.22 15;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.12 0.008 258;
+    --sidebar-foreground: 0.95 0.005 258;
+    --sidebar-primary: 0.6 0.22 15;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.18 0.01 258;
+    --sidebar-accent-foreground: 0.95 0.005 258;
+    --sidebar-border: 0.19 0.01 258;
+    --sidebar-ring: 0.6 0.22 15;
+    /* Custom tokens */
+    --like-red: 0.6 0.22 15;
+    --story-ring-start: oklch(0.6 0.28 340);
+    --story-ring-mid: oklch(0.65 0.25 50);
+    --story-ring-end: oklch(0.6 0.25 200);
+    --badge-red: 0.56 0.22 22;
+    --search-bg: 0.2 0.012 258;
+    --page-bg: 0.08 0.005 258;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: radial-gradient(
+      ellipse at top,
+      oklch(0.1 0.01 258) 0%,
+      oklch(0.07 0.005 258) 100%
+    );
+    min-height: 100dvh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.25 0.01 258);
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .story-ring {
+    background: linear-gradient(
+      135deg,
+      #f09433 0%,
+      #e6683c 25%,
+      #dc2743 50%,
+      #cc2366 75%,
+      #bc1888 100%
+    );
+    padding: 2px;
+    border-radius: 9999px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hashtag {
+    color: oklch(0.75 0.12 258);
+  }
+
+  .mention {
+    color: oklch(0.72 0.14 230);
+  }
+}
